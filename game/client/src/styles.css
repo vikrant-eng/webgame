@@ -1,0 +1,346 @@
+:root {
+  color-scheme: light;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #b6d8f8 0%, #84a9cf 48%, #4a5f72 100%);
+  color: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(180deg, #b7d0e2 0%, #5e7388 100%);
+}
+
+.game-shell {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.startup-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #d7e7f4 0%, #88a8c5 48%, #42586c 100%);
+  color: #eff6fb;
+}
+
+.startup-card {
+  width: min(92vw, 520px);
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(7, 17, 27, 0.8);
+  border: 1px solid rgba(182, 216, 248, 0.25);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28);
+}
+
+.startup-card h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+.startup-card p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+canvas {
+  display: block;
+}
+
+.hud-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(194, 229, 255, 0.04), transparent 18%, transparent 82%, rgba(118, 186, 231, 0.06)),
+    linear-gradient(90deg, rgba(157, 214, 255, 0.04), transparent 22%, transparent 78%, rgba(157, 214, 255, 0.04));
+}
+
+.hud-top,
+.hud-left,
+.hud-right {
+  position: absolute;
+  display: flex;
+  gap: 12px;
+}
+
+.hud-top {
+  top: 16px;
+  left: 16px;
+}
+
+.hud-left {
+  left: 16px;
+  bottom: 16px;
+  align-items: flex-end;
+}
+
+.hud-right {
+  top: 16px;
+  right: 16px;
+  flex-direction: column;
+}
+
+.panel,
+.status-chip,
+.controls-card,
+.interaction-prompt {
+  background:
+    linear-gradient(145deg, rgba(12, 24, 34, 0.92), rgba(10, 16, 24, 0.68)),
+    rgba(9, 18, 28, 0.76);
+  border: 1px solid rgba(130, 214, 255, 0.28);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.panel {
+  padding: 12px;
+  min-width: 180px;
+}
+
+.panel-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9cc8f2;
+  margin-bottom: 10px;
+}
+
+.status-chip {
+  padding: 10px 14px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.stats-panel {
+  width: 240px;
+}
+
+.panel-tilt {
+  transform: perspective(900px) rotateX(10deg) rotateY(-9deg);
+  transform-origin: left bottom;
+}
+
+.panel-tilt-soft {
+  transform: perspective(900px) rotateX(8deg);
+}
+
+.stat-row,
+.player-list-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.health-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.health-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ef5350 0%, #ffb74d 55%, #66bb6a 100%);
+}
+
+.chat-box {
+  width: 360px;
+  pointer-events: auto;
+}
+
+.chat-log {
+  max-height: 220px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 14px 14px 0 0;
+  background: rgba(9, 18, 28, 0.74);
+  border: 1px solid rgba(182, 216, 248, 0.25);
+  border-bottom: 0;
+}
+
+.chat-line {
+  font-size: 13px;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.chat-line-private {
+  color: #ffd28a;
+}
+
+.chat-author {
+  font-weight: 700;
+}
+
+.chat-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 0 0 14px 14px;
+  border: 1px solid rgba(182, 216, 248, 0.25);
+  outline: none;
+  background: rgba(9, 18, 28, 0.92);
+  color: #f6fbff;
+}
+
+.interaction-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 120px;
+  transform: translateX(-50%);
+  padding: 14px 18px;
+  font-size: 15px;
+}
+
+.controls-card {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 12px 14px;
+  font-size: 12px;
+  text-align: right;
+}
+
+.name-tag,
+.npc-tag {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(10, 20, 30, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  color: #eef7ff;
+  white-space: nowrap;
+}
+
+.visor-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.visor-corners {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  height: 92px;
+  border-left: 1px solid rgba(152, 230, 255, 0.2);
+  border-right: 1px solid rgba(152, 230, 255, 0.2);
+}
+
+.visor-corners-top {
+  top: 12px;
+  border-top: 1px solid rgba(152, 230, 255, 0.22);
+  clip-path: polygon(0 100%, 0 0, 18% 0, 22% 22%, 78% 22%, 82% 0, 100% 0, 100% 100%);
+}
+
+.visor-corners-bottom {
+  bottom: 12px;
+  border-bottom: 1px solid rgba(152, 230, 255, 0.18);
+  clip-path: polygon(0 0, 0 100%, 18% 100%, 22% 78%, 78% 78%, 82% 100%, 100% 100%, 100% 0);
+}
+
+.hud-reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  transform: translate(-50%, -50%);
+}
+
+.hud-reticle span {
+  position: absolute;
+  background: rgba(166, 244, 255, 0.78);
+  box-shadow: 0 0 10px rgba(101, 231, 255, 0.28);
+}
+
+.hud-reticle span:nth-child(1),
+.hud-reticle span:nth-child(2) {
+  width: 2px;
+  height: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hud-reticle span:nth-child(1) {
+  top: 0;
+}
+
+.hud-reticle span:nth-child(2) {
+  bottom: 0;
+}
+
+.hud-reticle span:nth-child(3),
+.hud-reticle span:nth-child(4) {
+  height: 2px;
+  width: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hud-reticle span:nth-child(3) {
+  left: 0;
+}
+
+.hud-reticle span:nth-child(4) {
+  right: 0;
+}
+
+.world-prompt-card {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(8, 18, 28, 0.94), rgba(12, 35, 48, 0.72));
+  border: 1px solid rgba(120, 232, 255, 0.34);
+  color: #dff8ff;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.26);
+  white-space: nowrap;
+}
+
+.minimap-panel canvas {
+  width: 180px;
+  height: 180px;
+  border-radius: 10px;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .hud-left {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .hud-right {
+    top: auto;
+    bottom: 16px;
+  }
+
+  .player-list {
+    display: none;
+  }
+
+  .chat-box {
+    width: min(92vw, 360px);
+  }
+}
