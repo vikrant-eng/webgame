@@ -3,6 +3,8 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import * as THREE from 'three';
 
+import { HumanoidBody } from './HumanoidBody';
+import { SoldierCharacter } from './SoldierCharacter';
 import { useBufferedEntity } from './useBufferedEntity';
 import type { NpcState } from '../types';
 
@@ -31,10 +33,23 @@ export function NpcEntity({ npc }: { npc: NpcState }) {
 
   return (
     <group ref={group}>
-      <mesh castShadow>
-        <capsuleGeometry args={[0.35, 1, 4, 8]} />
-        <meshStandardMaterial color={stateColor[renderState.state]} />
-      </mesh>
+      <SoldierCharacter
+        motion={renderState.state}
+        fallback={
+          <HumanoidBody
+            motion={renderState.state}
+            palette={{
+              skin: '#8d654d',
+              jacket: stateColor[renderState.state],
+              shirt: '#d7d4cd',
+              pants: '#2f3742',
+              boots: '#1a1d23',
+              hair: '#1e1815',
+              gear: '#7f878f',
+            }}
+          />
+        }
+      />
       <Html position={[0, 1.8, 0]} center distanceFactor={16}>
         <div className="npc-tag">{renderState.state}</div>
       </Html>

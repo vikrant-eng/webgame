@@ -5,8 +5,8 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: webgame
-      POSTGRES_PASSWORD: webgame
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin789
       POSTGRES_DB: webgame
     ports:
       - "5433:5432"

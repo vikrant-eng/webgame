@@ -21,7 +21,7 @@ export function MiniMap() {
       return;
     }
     context.clearRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = '#0f1720';
+    context.fillStyle = '#0b1117';
     context.fillRect(0, 0, canvas.width, canvas.height);
 
     const scale = 2.8;
@@ -30,8 +30,21 @@ export function MiniMap() {
       y: canvas.height * 0.5 + (z - localPlayer.position.z) * scale,
     });
 
-    context.strokeStyle = '#2b3d4f';
+    context.strokeStyle = '#314657';
     context.strokeRect(2, 2, canvas.width - 4, canvas.height - 4);
+
+    context.strokeStyle = 'rgba(120, 183, 204, 0.18)';
+    for (let offset = 18; offset < canvas.width; offset += 18) {
+      context.beginPath();
+      context.moveTo(offset, 0);
+      context.lineTo(offset, canvas.height);
+      context.stroke();
+
+      context.beginPath();
+      context.moveTo(0, offset);
+      context.lineTo(canvas.width, offset);
+      context.stroke();
+    }
 
     vehicles.forEach((vehicle) => {
       const point = toCanvas(vehicle.position.x, vehicle.position.z);
@@ -52,6 +65,15 @@ export function MiniMap() {
       context.arc(point.x, point.y, player.id === localPlayer.id ? 4 : 3, 0, Math.PI * 2);
       context.fill();
     });
+
+    context.strokeStyle = '#9bd8ed';
+    context.beginPath();
+    context.moveTo(canvas.width * 0.5, canvas.height * 0.5 - 12);
+    context.lineTo(canvas.width * 0.5 + 6, canvas.height * 0.5 + 8);
+    context.lineTo(canvas.width * 0.5, canvas.height * 0.5 + 4);
+    context.lineTo(canvas.width * 0.5 - 6, canvas.height * 0.5 + 8);
+    context.closePath();
+    context.stroke();
   }, [localPlayer, npcs, players, vehicles]);
 
   return (

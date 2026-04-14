@@ -101,7 +101,7 @@ export function useInputController() {
       const currentPlayer = store.predictedPlayer ?? store.players[store.localPlayerId];
       const input = emptyInput();
       input.sequence = ++sequence.current;
-      input.moveZ = (pressed.current.KeyW ? 1 : 0) - (pressed.current.KeyS ? 1 : 0);
+      input.moveZ = (pressed.current.KeyS ? 1 : 0) - (pressed.current.KeyW ? 1 : 0);
       input.moveX = (pressed.current.KeyD ? 1 : 0) - (pressed.current.KeyA ? 1 : 0);
       input.jump = Boolean(pressed.current.Space);
       input.sprint = Boolean(pressed.current.ShiftLeft || pressed.current.ShiftRight);

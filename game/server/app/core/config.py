@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
     app_host: str = "0.0.0.0"
     app_port: int = 8000
-    database_url: str = "postgresql+asyncpg://webgame:webgame@127.0.0.1:5432/webgame"
+    database_url: str = "postgresql+asyncpg://postgres:admin789@localhost:5433/webgame"
     redis_url: str = "redis://127.0.0.1:6379/0"
     client_origin: str = "http://127.0.0.1:5173"
     server_tick_rate: int = 20

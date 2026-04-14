@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
 
 import { CameraRig } from './CameraRig';
+import { CombatEffects } from './CombatEffects';
 import { InteractionMarker } from './InteractionMarker';
 import { NpcEntity } from './NpcEntity';
 import { PhysicsSetPieces } from './PhysicsSetPieces';
@@ -143,6 +144,7 @@ export function WorldScene() {
           <NpcEntity key={npc.id} npc={npc} />
         ))}
 
+      <CombatEffects />
       <InteractionMarker />
       <CameraRig />
     </>
